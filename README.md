@@ -15,7 +15,33 @@ Projet de prototype d'application de supervision et de simulation d'une canne co
 - Préparation Bluetooth BLE / ESP32
 
 ## Architecture
-Le projet est organisé en frontend, backend et documentation.
+canne-connectee/
+├── README.md
+├── .gitignore
+├── .env.example
+├── frontend/
+│   └── src/
+│       ├── app/
+│       ├── components/
+│       ├── pages/
+│       ├── features/
+│       ├── services/
+│       ├── hooks/
+│       ├── types/
+│       ├── utils/
+│       └── styles/
+├── backend/
+│   └── src/
+│       ├── routes/
+│       ├── controllers/
+│       ├── services/
+│       ├── middleware/
+│       ├── validators/
+│       └── types/
+└── documentation/
+    ├── architecture.md
+    ├── api.md
+    └── confidentialite.md
 
 ## Avertissement
 Prototype pédagogique. Il ne constitue pas un dispositif médical ni un système d'urgence validé.
