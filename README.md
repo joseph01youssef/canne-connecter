@@ -56,6 +56,3 @@ Les services frontend isolent les accès aux fonctionnalités du navigateur ou a
 backend. Côté serveur, les routes délèguent le traitement aux contrôleurs, qui
 utilisent les services métier; les données reçues sont validées avant traitement.
 La simulation et les fonctionnalités décrites ici restent celles d'un prototype.
-
-## Avertissement
-Prototype pédagogique. Il ne constitue pas un dispositif médical ni un système d'urgence validé.
