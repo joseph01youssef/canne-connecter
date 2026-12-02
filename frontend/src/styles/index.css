@@ -1331,6 +1331,36 @@ button:disabled {
   border-color: #d9b500;
 }
 
+.phone-input-wrap {
+  position: relative;
+}
+
+.phone-input-wrap input {
+  padding-right: 36px;
+}
+
+.phone-visibility-button {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  color: #687078;
+  background: transparent;
+  cursor: pointer;
+}
+
+.phone-visibility-button:focus-visible {
+  outline: 2px solid #d9b500;
+  outline-offset: 1px;
+}
+
 .form-error {
   margin: 0;
   color: #b3261e;

@@ -19,6 +19,7 @@ export default function MobilePage({
 }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneVisible, setPhoneVisible] = useState(false);
   const [editing, setEditing] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState('');
   const [formError, setFormError] = useState('');
@@ -32,6 +33,7 @@ export default function MobilePage({
   function startEditing() {
     setName(state.contact?.name ?? '');
     setPhone(state.contact?.phone ?? '');
+    setPhoneVisible(false);
     setEditing(true);
   }
 
@@ -46,6 +48,7 @@ export default function MobilePage({
     setEditing(false);
     setName('');
     setPhone('');
+    setPhoneVisible(false);
     setFormError('');
   }
 
@@ -128,7 +131,29 @@ export default function MobilePage({
                   <label htmlFor="caregiver-name">Prénom et nom</label>
                   <input id="caregiver-name" value={name} onChange={(event) => { setName(event.target.value); setFormError(''); }} placeholder="Ex. Marie Dupont" autoComplete="name" required maxLength={80} />
                   <label htmlFor="caregiver-phone">Numéro de téléphone</label>
-                  <input id="caregiver-phone" value={phone} onChange={(event) => { setPhone(event.target.value); setFormError(''); }} placeholder="06 12 34 56 78" type="tel" autoComplete="tel" minLength={6} maxLength={24} required />
+                  <div className="phone-input-wrap">
+                    <input
+                      id="caregiver-phone"
+                      value={phone}
+                      onChange={(event) => { setPhone(event.target.value); setFormError(''); }}
+                      placeholder="06 12 34 56 78"
+                      type={phoneVisible ? 'tel' : 'password'}
+                      inputMode="tel"
+                      autoComplete="tel"
+                      minLength={6}
+                      maxLength={24}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="phone-visibility-button"
+                      onClick={() => setPhoneVisible((visible) => !visible)}
+                      aria-label={phoneVisible ? 'Masquer le numéro' : 'Afficher le numéro'}
+                      aria-pressed={phoneVisible}
+                    >
+                      <Icon name={phoneVisible ? 'eyeOff' : 'eye'} size={15} />
+                    </button>
+                  </div>
                   {formError && <p className="form-error" role="alert">{formError}</p>}
                   <button type="submit" className="phone-yellow-button">Enregistrer la personne aidante</button>
                   {state.contact && <button type="button" className="phone-link-button" onClick={() => setEditing(false)}>Annuler la modification</button>}
