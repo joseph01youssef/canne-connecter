@@ -1,16 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Icon } from '../components/Icon';
 import { getScenario } from '../app/simulation';
 import type { DemoAction, DemoState } from '../app/simulation';
 
-export default function MobilePage({ state, dispatch }: { state: DemoState; dispatch: (action: DemoAction) => void }) {
+export default function MobilePage({
+  state,
+  dispatch,
+  ntfyTopic,
+  onSaveNtfyTopic,
+  onSendNtfyTest,
+}: {
+  state: DemoState;
+  dispatch: (action: DemoAction) => void;
+  ntfyTopic: string;
+  onSaveNtfyTopic: (topic: string) => boolean;
+  onSendNtfyTest: () => void;
+}) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [editing, setEditing] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState('');
   const [formError, setFormError] = useState('');
+  const [ntfyInput, setNtfyInput] = useState(ntfyTopic);
   const scenario = getScenario(state.selectedScenarioId);
+
+  useEffect(() => {
+    setNtfyInput(ntfyTopic);
+  }, [ntfyTopic]);
 
   function startEditing() {
     setName(state.contact?.name ?? '');
@@ -51,7 +68,7 @@ export default function MobilePage({ state, dispatch }: { state: DemoState; disp
         <ul className="mobile-benefits">
           <li><span><Icon name="activity" /></span><div><strong>Suivi synchronisé</strong><small>Le scénario actif est partagé avec le tableau de bord.</small></div></li>
           <li><span><Icon name="shield" /></span><div><strong>Alerte maîtrisée</strong><small>15 secondes pour annuler une alerte détectée.</small></div></li>
-          <li><span><Icon name="person" /></span><div><strong>Contact de confiance</strong><small>Une notification simulée, uniquement avec votre accord.</small></div></li>
+          <li><span><Icon name="person" /></span><div><strong>Contact de confiance</strong><small>Notifications de démonstration via ntfy, si un canal est configuré.</small></div></li>
         </ul>
       </section>
 
@@ -147,6 +164,39 @@ export default function MobilePage({ state, dispatch }: { state: DemoState; disp
                     : 'Aucune autorisation choisie'}
               </p>
               <small className="simulated-location-note">La position affichée est fictive, elle ne provient pas de la canne.</small>
+            </section>
+
+            <section className="phone-card">
+              <div className="phone-card-heading">
+                <span className="phone-card-icon"><Icon name="wifi" size={16} /></span>
+                <div><strong>Notifications ntfy</strong><small>Canal de notification de l’aidant</small></div>
+                {ntfyTopic && <span className="saved-badge">Enregistré</span>}
+              </div>
+              <div className="phone-form">
+                <label htmlFor="ntfy-topic">Canal ntfy de l’aidant</label>
+                <input
+                  id="ntfy-topic"
+                  value={ntfyInput}
+                  onChange={(event) => setNtfyInput(event.target.value)}
+                  placeholder="ex. mon-canal-prive"
+                  autoComplete="off"
+                  maxLength={64}
+                  aria-describedby="ntfy-topic-note"
+                />
+                <div className="phone-location-actions">
+                  <button type="button" onClick={() => onSaveNtfyTopic(ntfyInput)}>Enregistrer</button>
+                  <button
+                    type="button"
+                    onClick={onSendNtfyTest}
+                    disabled={!ntfyTopic || ntfyInput.trim() !== ntfyTopic}
+                  >Envoyer un test</button>
+                </div>
+                <p id="ntfy-topic-note" className="ntfy-topic-note">
+                  Les messages sont des simulations génériques, sans nom, téléphone ni position GPS.
+                  Un canal ntfy n’est pas privé : toute personne connaissant son nom peut le consulter.
+                  L’envoi fonctionne uniquement quand cette page est ouverte.
+                </p>
+              </div>
             </section>
           </div>
           <div className="phone-home-indicator" aria-hidden="true"><span /></div>

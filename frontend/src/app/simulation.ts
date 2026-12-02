@@ -114,6 +114,8 @@ export const scenarios: Scenario[] = [
 export type Contact = { name: string; phone: string };
 export type LocationPermission = 'allowed' | 'denied' | null;
 export type AlertStatus = 'idle' | 'countdown' | 'sent' | 'cancelled';
+export type NtfyEventType = 'fall-warning' | 'fall-confirmed' | 'fall-cancelled' | 'help-request';
+export type NtfyEvent = { id: number; type: NtfyEventType };
 
 export type DemoState = {
   selectedScenarioId: ScenarioId;
@@ -126,6 +128,8 @@ export type DemoState = {
   bluetoothConnected: boolean;
   localAnalysis: boolean;
   retainSession: boolean;
+  ntfyEventSequence: number;
+  ntfyEvent: NtfyEvent | null;
 };
 
 export type DemoAction =
@@ -152,6 +156,8 @@ export function createInitialState(): DemoState {
     bluetoothConnected: false,
     localAnalysis: true,
     retainSession: false,
+    ntfyEventSequence: 0,
+    ntfyEvent: null,
   };
 }
 
@@ -170,6 +176,15 @@ function createCaregiverNotification(state: DemoState) {
   return `Notification simulée à ${state.contact.name}. ${position}`;
 }
 
+function addNtfyEvent(state: DemoState, type: NtfyEventType): DemoState {
+  const id = state.ntfyEventSequence + 1;
+  return {
+    ...state,
+    ntfyEventSequence: id,
+    ntfyEvent: { id, type },
+  };
+}
+
 export function demoReducer(state: DemoState, action: DemoAction): DemoState {
   switch (action.type) {
     case 'selectScenario': {
@@ -183,6 +198,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
           ? 'Une alerte sera simulée à la fin du compte à rebours.'
           : null,
         notification: null,
+        ntfyEvent: null,
       };
 
       if (action.scenarioId === 'cane') {
@@ -190,37 +206,37 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
         nextState.alertMessage = 'Impact isolé détecté : l’utilisateur est supposé debout.';
       }
 
-      return nextState;
+      return needsCountdown ? addNtfyEvent(nextState, 'fall-warning') : nextState;
     }
     case 'countdownTick':
       if (state.countdown === null) return state;
       if (state.countdown <= 1) {
-        return {
+        return addNtfyEvent({
           ...state,
           countdown: null,
           alertStatus: 'sent',
-          alertMessage: 'Alerte simulée envoyée. Aucune communication réelle n’a été effectuée.',
+          alertMessage: 'Alerte de chute simulée déclenchée. Une notification ntfy peut être envoyée si un canal est configuré.',
           notification: createCaregiverNotification(state),
-        };
+        }, 'fall-confirmed');
       }
       return { ...state, countdown: state.countdown - 1 };
     case 'cancelCountdown':
       if (state.countdown === null) return state;
-      return {
+      return addNtfyEvent({
         ...state,
         countdown: null,
         alertStatus: 'cancelled',
-        alertMessage: 'Vous avez confirmé que tout va bien. Aucune alerte n’a été envoyée.',
+        alertMessage: 'Vous avez confirmé que tout va bien. Le compte à rebours a été annulé.',
         notification: null,
-      };
+      }, 'fall-cancelled');
     case 'sendSos':
-      return {
+      return addNtfyEvent({
         ...state,
         countdown: null,
         alertStatus: 'sent',
         alertMessage: 'SOS simulé envoyé immédiatement.',
         notification: createCaregiverNotification(state),
-      };
+      }, 'help-request');
     case 'saveContact':
       return { ...state, contact: action.contact };
     case 'setLocation':
@@ -232,7 +248,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
     case 'toggleRetainSession':
       return { ...state, retainSession: !state.retainSession };
     case 'reset':
-      return createInitialState();
+      return { ...createInitialState(), ntfyEventSequence: state.ntfyEventSequence };
     default:
       return state;
   }

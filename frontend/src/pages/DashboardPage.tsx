@@ -80,7 +80,7 @@ export default function DashboardPage({ state, dispatch }: { state: DemoState; d
             <button type="button" className="outline-button" onClick={() => dispatch({ type: 'reset' })}>
               Réinitialiser la démonstration
             </button>
-            <p>Les capteurs et les alertes sont simulés localement.</p>
+            <p>Capteurs simulés localement; notifications ntfy facultatives.</p>
           </section>
         </aside>
 

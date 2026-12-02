@@ -48,12 +48,17 @@ canne-connectee/
     └── confidentialite.md
 ```
 
-L'interface actuelle est une démonstration autonome : son état React est partagé
-entre les onglets et reste uniquement en mémoire dans le navigateur. Elle ne
-nécessite pas de backend et n'envoie aucune donnée à un service distant. Le
-dossier `backend/` contient un serveur de simulation HTTP indépendant, documenté
-dans [documentation/api.md](documentation/api.md), mais l'interface ne l'appelle
-pas.
+L'interface est une démonstration autonome et ne nécessite pas de backend. Les
+scénarios restent simulés dans le navigateur. Si un canal ntfy est configuré
+dans l'onglet « Application mobile », des notifications génériques sont envoyées
+à `ntfy.sh` lors d'une demande SOS ou d'un scénario de chute; le canal est
+enregistré dans le stockage local du navigateur. Ces notifications fonctionnent
+uniquement lorsque la page est ouverte et ne constituent pas un service de
+secours. Les messages ne contiennent ni coordonnées GPS ni informations de
+contact. Un canal ntfy n'est pas privé : toute personne connaissant son nom peut
+le consulter. Le dossier `backend/` contient un serveur de simulation HTTP
+indépendant, documenté dans [documentation/api.md](documentation/api.md), mais
+l'interface ne l'appelle pas.
 
 ## Lancer l'application
 

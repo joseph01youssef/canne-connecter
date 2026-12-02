@@ -12,7 +12,7 @@ const principles = [
   },
   {
     title: 'Minimisation des données',
-    text: 'Le prototype ne demande que les informations nécessaires à l’illustration d’un contact aidant. Les données restent en mémoire dans cette page.',
+    text: 'Le canal ntfy est enregistré dans le stockage local du navigateur. Les notifications ne contiennent ni nom, ni téléphone, ni position GPS.',
   },
   {
     title: 'Supervision humaine',
@@ -20,7 +20,7 @@ const principles = [
   },
   {
     title: 'Traitement local',
-    text: 'Cette interface autonome ne transmet pas les interactions à un service distant. Les données sont perdues au rechargement de la page.',
+    text: 'Les scénarios restent simulés localement. Si un canal est configuré, seuls des messages génériques sont envoyés à ntfy.sh. L’envoi nécessite que cette page soit ouverte.',
   },
 ];
 
