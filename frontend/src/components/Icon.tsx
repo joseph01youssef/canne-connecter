@@ -4,7 +4,6 @@ const paths: Record<string, ReactNode> = {
   alert: <><path d="M12 3 2.7 19h18.6L12 3Z" /><path d="M12 9v4m0 3h.01" /></>,
   activity: <><path d="M3 12h4l3-7 4 14 3-7h4" /><circle cx="12" cy="12" r="9" /></>,
   bluetooth: <><path d="m7 7 10 10-5 4V3l5 4L7 17" /></>,
-  cane: <><path d="M8 3v12a4 4 0 0 0 8 0V9" /><path d="M8 3h4m4 6h4" /><circle cx="8" cy="3" r="1" /></>,
   check: <path d="m5 12 4 4L19 6" />,
   chevron: <path d="m9 18 6-6-6-6" />,
   eye: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>,
@@ -23,6 +22,10 @@ const paths: Record<string, ReactNode> = {
 };
 
 export function Icon({ name, size = 18, className }: { name: string; size?: number; className?: string }) {
+  if (name === 'cane') {
+    return <img aria-hidden="true" className={className} src="/logo-canne.png" alt="" width={size} height={size} />;
+  }
+
   return (
     <svg
       aria-hidden="true"

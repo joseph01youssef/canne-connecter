@@ -148,7 +148,7 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <a className="app-brand" href="#home" onClick={(event) => { event.preventDefault(); setView('dashboard'); }} aria-label="Canne connectée, accueil">
-          <span className="brand-icon"><Icon name="cane" size={22} /></span>
+          <span className="brand-icon"><img src="/logo-canne.png" alt="" /></span>
           <span><strong>CANNE CONNECTÉE</strong><small>Démonstrateur intelligent de mobilité et de sécurité</small></span>
         </a>
         <div className="header-right">

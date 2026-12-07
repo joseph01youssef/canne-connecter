@@ -80,7 +80,7 @@ export default function MobilePage({
           <div className="phone-notch" aria-hidden="true" />
           <div className="phone-statusbar"><span>9:41</span><span>● 5G&nbsp; ▰</span></div>
           <div className="phone-appbar">
-            <span className="phone-brand-mark"><Icon name="cane" size={19} /></span>
+            <span className="phone-brand-mark"><img src="/logo-canne.png" alt="" /></span>
             <span><strong>Ma canne</strong><small><i />Connectée · Simulation</small></span>
             <button type="button" className="phone-profile" aria-label="Profil"><Icon name="user" size={18} /></button>
           </div>
