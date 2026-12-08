@@ -378,6 +378,30 @@ button:disabled {
   color: var(--red);
 }
 
+.scenario-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 7px;
+}
+
+.scenario-icon.tone-green {
+  color: #268351;
+  background: #e9f6ef;
+}
+
+.scenario-icon.tone-orange {
+  color: #987000;
+  background: #fff6d8;
+}
+
+.scenario-icon.tone-red {
+  color: #b9241c;
+  background: #fff0ee;
+}
+
 .scenario-option-copy {
   min-width: 0;
   flex: 1;
@@ -1866,6 +1890,13 @@ button:disabled {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .dashboard-layout,
+  .dashboard-sidebar,
+  .dashboard-center,
+  .dashboard-right {
+    gap: 12px;
+  }
+
   .dashboard-sidebar,
   .dashboard-center,
   .dashboard-right {
@@ -1877,7 +1908,7 @@ button:disabled {
   }
 
   .dashboard-right {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .scenario-panel,
@@ -1890,7 +1921,21 @@ button:disabled {
   }
 
   .scenario-option {
-    min-height: 51px;
+    min-height: 56px;
+    padding: 8px;
+  }
+
+  .scenario-option-copy strong {
+    font-size: 11px;
+  }
+
+  .scenario-option-copy small {
+    font-size: 9px;
+  }
+
+  .panel-intro,
+  .scenario-advice {
+    font-size: 11px;
   }
 
   .kpi-grid {
@@ -1903,11 +1948,15 @@ button:disabled {
   }
 
   .kpi-card > span {
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .kpi-card strong {
     font-size: 13px;
+  }
+
+  .kpi-card small {
+    font-size: 7px;
   }
 
   .signal-svg {
@@ -1965,6 +2014,12 @@ button:disabled {
   }
 }
 
+@media (max-width: 520px) {
+  .dashboard-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 420px) {
   .app-brand {
     gap: 7px;
@@ -1997,6 +2052,26 @@ button:disabled {
 
   .current-scenario h2 {
     font-size: 18px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-card {
+    min-height: 68px;
+  }
+
+  .kpi-card > span {
+    font-size: 9px;
+  }
+
+  .kpi-card strong {
+    font-size: 14px;
+  }
+
+  .kpi-card small {
+    font-size: 8px;
   }
 }
 

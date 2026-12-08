@@ -64,7 +64,9 @@ export default function DashboardPage({ state, dispatch }: { state: DemoState; d
                   aria-pressed={state.selectedScenarioId === scenario.id}
                 >
                   <span className={`scenario-number tone-${scenario.tone}`}>{scenario.number}</span>
-                  <Icon name={scenario.id === 'fall' || scenario.id === 'faint' ? 'alert' : scenario.id === 'cane' ? 'cane' : 'walk'} size={17} />
+                  <span className={`scenario-icon tone-${scenario.tone}`}>
+                    <Icon name={scenario.id === 'fall' || scenario.id === 'faint' ? 'alert' : scenario.id === 'cane' ? 'caneOutline' : 'walk'} size={15} />
+                  </span>
                   <span className="scenario-option-copy"><strong>{scenario.title}</strong><small>{scenario.description}</small></span>
                   <Icon name="chevron" size={16} className="scenario-chevron" />
                 </button>
